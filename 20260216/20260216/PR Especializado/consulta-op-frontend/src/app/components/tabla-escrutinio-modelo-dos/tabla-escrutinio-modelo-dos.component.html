@@ -1,0 +1,168 @@
+<div #header class="d-flex d-none-md content-center gap12 content-linea-pre-2 lg mt-40 sticky px-20">
+  <div class="d-flex w-full gap-18">
+    <div class="d-flex gap12 item-partido w-40 cursor-pointer j-between-md" style="justify-content: end">
+      <div class="content-votos-e">
+        <div class="vot-v d-flex">
+          <h6 style="text-align: center">{{ 'TablaEscrutinio.VotosValidos' | translate }} (%)</h6>
+        </div>
+        <div class="vot-e d-flex items-center">
+          <h6 style="text-align: center">{{ 'TablaEscrutinio.VotosEmitidos' | translate }} (%)</h6>
+        </div>
+      </div>
+    </div>
+    <div class="w-40 linea-p">
+      <app-escala-cabecera-tabla [registrosParaEscala]="registrosEscalas" class="version-pc"></app-escala-cabecera-tabla>
+    </div>
+  </div>
+  <div></div>
+</div>
+
+<div #tabla class="mt-18 d-flex gap8 flex-column content-partidos" style="flex-direction: column">
+  <mat-accordion class="accordion-partido">
+    <ng-container *ngFor="let partido of listaTablaEscrutinioModeloDosPartidos">
+      <div class="item-partidos achurado flex-col-md gap-accordion flex-col-md h-80" *ngIf="partido.estado == 20 && showAchurados">
+        <div class="conte_achurado">
+          <img src="assets/achurado.svg" alt=""> <div class="texto_achurado">NO PARTICIPA</div>
+        </div>
+      </div>
+      
+      <mat-expansion-panel
+        class="item-partidos flex-col-md"
+        *ngIf="partido.estado != 20"
+        (opened)="panelOpenState.set(true); mostrarDetalle(partido)"
+        (closed)="panelOpenState.set(false)"
+      >
+        <mat-expansion-panel-header class="actas-obs">
+          <div
+            class="d-flex gap12 item-partido w-40 cursor-pointer j-between-md candidatoybarra"
+            style="justify-content: space-between"
+          >
+            <div class="d-flex gap12">
+              <div class="content-partido-person">
+                <img [src]="getImagePoliticalOrganization(partido.ccodigo!)" alt="" />
+              </div>
+              <div class="d-flex cont-part">
+                <h3>{{ partido.nombrePartidoPolitico }}</h3>
+                <span>{{ 'TablaEscrutinio.TotalCandidatos' | translate }}: {{ partido.totalCandidatos }}</span>
+              </div>
+            </div>
+            <div class="content-votos">
+              <div class="votos">
+                {{ partido.votosValido ? ((partido.votosValido > 0 && partido.votosValido < 100) ? (partido.votosValido | number : "1.3-3" : "en-US") + ' %' : ' %') : partido.votosValido +' %' }}
+                <div class="sombra"></div>
+              </div>
+              <div class="votos">
+                {{ partido.votosEmitido ? ((partido.votosEmitido > 0 && partido.votosEmitido < 100) ? (partido.votosEmitido | number : "1.3-3" : "en-US") + ' %' : ' %') : partido.votosEmitido +' %' }}
+                <div class="sombra"></div>
+              </div>
+            </div>
+            
+          </div>
+
+          <div class="w-40 d-flex gap12 cont-progress justify-content-center">
+            <span>{{ 'TablaEscrutinio.CantidadVotos' | translate }}: <span class="cantidad-voto">{{ partido.totalVotos }}</span></span>
+            <mat-progress-bar
+              class="carga-partidos"
+              mode="determinate"
+              [value]="calcularPorcentajeBarra(partido.totalVotos)"
+            ></mat-progress-bar>
+          </div>
+        </mat-expansion-panel-header>
+
+        <section class="columnas_detallados">
+          <ng-container *ngFor="let candidato of partido.candidatos">
+            <article class="candidato">
+              <div class="cont-info">
+                <div class="data-person">
+                  <span class="numero">{{ candidato.lista }}</span>
+                  <div class="nombre">
+                    <h3>{{ candidato.nombreCompleto }}</h3>
+                  </div>
+                </div>
+                <div class="votos votos-text">
+                  <strong>{{ candidato.votos | number : "1.0-1" : "en-US" }} </strong><br />{{ 'TablaEscrutinio.VOTOS' | translate }}
+                </div>
+              </div>
+            </article>
+          </ng-container>
+        </section>
+      </mat-expansion-panel>
+    </ng-container>
+  </mat-accordion>
+
+  <mat-accordion class="accordion-partido">
+    <ng-container *ngFor="let otros of listaTablaEscrutinioModeloDosOtros">
+      
+      <mat-expansion-panel class="panel-sin-body">
+        <mat-expansion-panel-header class="actas-obs">
+          <div class="d-flex gap12 item-partido w-40 cursor-pointer j-between-md" style="justify-content: space-between">
+            <div class="d-flex gap12 pl-20">
+              <div class="d-flex cont-part">
+                <h3>{{ otros.nombrePartidoPolitico }}</h3>
+              </div>
+            </div>
+            
+            <div class="content-votos">
+              <div class="votos">
+                {{ otros.votosValido ? ((otros.votosValido > 0 && otros.votosValido < 100) ? (otros.votosValido | number : "1.3-3" : "en-US") + ' %' : otros.votosValido + ' %') : '-' }}                
+                <div class="sombra"></div>
+              </div>
+              <div class="votos h-80">
+                {{ otros.votosEmitido ? ((otros.votosEmitido > 0 && otros.votosEmitido < 100) ? (otros.votosEmitido | number : "1.3-3" : "en-US") + ' %' : otros.votosEmitido +' %') : '0 %' }}
+                <div class="sin-sombra"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="w-40 d-flex gap12 cont-progress justify-content-center">
+            <span>{{ 'TablaEscrutinio.CantidadVotos' | translate }}: 
+              <span class="cantidad-voto">{{ otros.totalVotos }}</span>
+            </span>
+            <mat-progress-bar
+              class="carga-partidos"
+              mode="determinate"
+              [value]="calcularPorcentajeBarra(otros.totalVotos)"
+            ></mat-progress-bar>
+          </div>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+
+    </ng-container>
+  </mat-accordion>
+
+  <mat-accordion class="accordion-partido">
+    <mat-expansion-panel class="panel-sin-body">
+      <mat-expansion-panel-header class="actas-obs">
+        <div class="d-flex gap12 item-partido w-40 cursor-pointer j-between-md" style="justify-content: space-between">
+          <div class="d-flex gap12 pl-20">
+            <div class="d-flex cont-part">
+              <h3>{{ 'TablaEscrutinio.TOTALVOTOS' | translate }}</h3>
+            </div>
+          </div>
+          
+          <div class="content-votos">
+            <div class="votos h-80">
+              {{ (detalleActa?.totalVotosValidos ?? 0) > 0 ? 100 : 0 }}%
+              <div class="sin-sombra"></div>
+            </div>
+            
+            <div class="votos h-80">
+              {{ (detalleActa?.totalVotosEmitidos ?? 0) > 0 ? 100 : 0 }}%
+              <div class="sin-sombra"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-40 d-flex gap12 cont-progress justify-content-center">
+          <span>{{ 'TablaEscrutinio.Votos_Validos' | translate }}: 
+            <span class="cantidad-voto">{{ detalleActa?.totalVotosValidos | number : "1.0-1" : "en-US" }}</span>
+          </span>
+          <span>{{ 'TablaEscrutinio.Votos_Emitidos' | translate }}: 
+            <span class="cantidad-voto">{{ detalleActa?.totalVotosEmitidos | number : "1.0-1" : "en-US" }}</span>
+          </span>
+        </div>
+      </mat-expansion-panel-header>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>

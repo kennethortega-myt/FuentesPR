@@ -1,0 +1,12 @@
+﻿*.zip
+*.7z
+.vs/
+bin/
+obj/
+node_modules/
+target/
+.gradle/
+build/
+.settings/
+.classpath/
+.project

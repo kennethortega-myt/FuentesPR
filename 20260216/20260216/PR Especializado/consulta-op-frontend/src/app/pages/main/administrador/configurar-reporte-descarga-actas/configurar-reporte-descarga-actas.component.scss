@@ -1,0 +1,16 @@
+@use "sass:map";
+@use "../../../../../variables" as vars;
+
+.form-group {
+    position: relative;
+}
+
+.error-eleccion {
+    color: map.get(vars.$secondary-colors, 'clr-rojo-1');
+    font-size: 11px;
+    position: absolute;
+    bottom: -15px;
+    margin-bottom: 8px;
+    left: 0;
+    display: block;
+}

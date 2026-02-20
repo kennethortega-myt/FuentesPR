@@ -1,0 +1,37 @@
+.mat-expansion-indicator{
+   display: none !important
+}
+
+.panel-sin-body .mat-expansion-panel-content-wrapper {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+
+::ng-deep .panel-sin-body .mat-expansion-panel-content-wrapper {
+  display: none !important;
+}
+
+::ng-deep .panel-sin-body .mat-expansion-panel-content {
+  display: none !important;
+}
+
+::ng-deep .panel-sin-body .mat-expansion-panel-body {
+  display: none !important;
+}
+
+::ng-deep .panel-sin-body .mat-expansion-indicator {
+  color: transparent !important;
+  opacity: 0 !important;
+}
+
+::ng-deep .panel-sin-body {
+  background-color: transparent !important;
+}
+
+::ng-deep .panel-sin-body .mat-expansion-panel-header {
+  background-color: transparent !important;
+}

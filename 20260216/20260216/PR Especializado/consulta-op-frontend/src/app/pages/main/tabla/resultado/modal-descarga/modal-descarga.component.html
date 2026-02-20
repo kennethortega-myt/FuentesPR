@@ -1,0 +1,20 @@
+<div class="p-20 modal-content">
+  <div>
+    <h5 class="titulo-modal">{{ 'ModalDescarga.GenerandoReporte' | translate }}</h5>
+  </div>
+  <div class="mt-20">
+    <div class="advertencia" *ngIf="!showAdvertencia">
+      <img src="assets/icons/icono_aviso.svg" alt="aviso" />
+    </div>
+    <iframe title="animacion"
+      *ngIf="showAdvertencia"
+      style="height: 200px; width: 100%"
+      src="assets/animaciones/animacion eva solicitudes data base.html"
+    ></iframe>
+  </div>
+
+  <p [innerHTML]="htmlMessage"></p>
+  <div class="d-flex content-center mt-20">
+    <button class="button_estilo1" (click)="closeDialog()">ACEPTAR</button>
+  </div>
+</div>

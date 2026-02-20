@@ -1,0 +1,45 @@
+.filtro-info-container {
+    background-color: var(--gris-contenedor);
+    padding: 16px;
+    margin: 24px 0 8px 0;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro-info-header h3 {
+    color: var(--azulonpe);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.filtro-info-content {
+    margin-bottom: 12px;
+}
+
+.filtro-info-label {
+    color: var(--azulonpe);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.filtro-info-value {
+    color: var(--azulonpe);
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.filtro-info-timestamp {
+    color: var(--gris2onpe);
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0;
+}
+
+@media (min-width: 961px) {
+    .filtro-info-container {
+    display: none;
+    }
+}

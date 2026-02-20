@@ -1,0 +1,66 @@
+<div class="p-2 p-1-5-movil">
+  <div>
+
+    <div class="alinear_boton_cerrar">
+      <button class="cerrar_menu" (click)="cerrarmenu()">
+        <img src="assets/img/icons/ico_x.svg" alt="" />
+      </button>
+    </div>
+
+    <div class="cabecera-menu">
+      <img alt="ico-ubigeo2" src="assets/img/icons/ico_eleccion.svg" />
+      <h2>{{ 'popup-filtro.verLugar' | translate }}</h2>
+    </div>
+
+    <form [formGroup]="form">
+
+      <mat-select
+        class="mat-select-resul"
+        customSelect
+        formControlName="tipoEleccion"
+        panelClass="custom-select-panel">
+
+        <mat-option [value]="0">
+          {{ "TEleccion" | translate }}
+        </mat-option>
+
+        <mat-option
+          *ngFor="let eleccion of listaEleccion"
+          [value]="eleccion.value">
+          {{ eleccion.text }}
+        </mat-option>
+
+      </mat-select>
+
+      @if(this.data.mostrarReporte){
+          <mat-select
+            class="mat-select-resul"
+            customSelect
+            formControlName="tipoReporte">
+
+            <mat-option 
+              [value]="0">{{
+              "TReporte" | translate
+                }}
+            </mat-option>
+                
+            <mat-option
+             *ngFor="let reporte of listaReporte"
+              [value]="reporte.value">
+              {{ reporte.text }}
+            </mat-option>
+            
+          </mat-select>     
+      }
+               
+    <div class="cont-botones">
+      <button 
+        class="button_estilo2" 
+        (click)="cerrarConDatos()">
+        {{ "FILTRAR" | translate }}
+      </button>
+    </div>
+    </form>
+
+  </div>
+</div>

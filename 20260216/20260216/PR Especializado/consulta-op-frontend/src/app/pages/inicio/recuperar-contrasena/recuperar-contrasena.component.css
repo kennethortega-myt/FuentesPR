@@ -1,0 +1,33 @@
+.popup-recuperar button[disabled] {
+  background-color: #D3D3D3 !important;
+  border-color: #D3D3D3 !important;
+  color: #F5F5F5 !important;
+  cursor: not-allowed;
+}
+
+.button_estilo3 {
+    padding: 7px 25px !important;
+}
+
+.popup .popup-botones {
+    padding-top: 20px !important;
+    display: flex !important;
+    width: fit-content !important;
+    margin: 0 auto !important;
+    gap: 20px !important;
+    
+}
+
+.label-error {
+  margin-top: 0.125rem !important;
+  margin-bottom: 0.125rem !important;
+  font-size: 0.7rem;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word; 
+}
+
+.popup {
+  width: 320px;
+  max-width: 90vw;
+}
